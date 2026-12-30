@@ -1,0 +1,40 @@
+name: Bootstrap 4 Grid Extra PR
+
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bootstrap-grid-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compile-and-test:
+    name: Compile SCSS and verify CSS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          check-latest: true
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Compile and verify both grid variants
+        run: npm test
+
+      - name: Verify that committed artifacts and lockfile are unchanged
+        run: git diff --exit-code -- css package-lock.json
