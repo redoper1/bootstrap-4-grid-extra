@@ -4,7 +4,8 @@
   "description": "Grid and layout utilities extracted from Bootstrap 4 with little extra features.",
   "main": "gulpfile.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "gulp build",
+    "test": "node test/grid-css.cjs"
   },
   "repository": {
     "type": "git",
@@ -28,8 +29,10 @@
     "gulp-autoprefixer": "^7.0.1",
     "gulp-clean-css": "^4.3.0",
     "gulp-rename": "^2.0.0",
-    "gulp-sass": "^4.1.0",
-    "gulp-sourcemaps": "^2.6.5"
+    "gulp-sass": "6.0.1",
+    "gulp-sourcemaps": "^2.6.5",
+    "postcss": "8.5.35",
+    "sass": "1.109.0"
   },
   "dependencies": {}
 }
