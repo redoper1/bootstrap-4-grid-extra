@@ -79,7 +79,7 @@ function inspect(css, filename, isExtra) {
 }
 
 try {
-  const build = spawnSync(process.execPath, [require.resolve('gulp/bin/gulp.js'), 'build'], {
+  const build = spawnSync(process.execPath, [path.join(path.dirname(require.resolve('gulp')), 'bin', 'gulp.js'), 'build'], {
     cwd: rootDir, env: { ...process.env, GRID_CSS_OUTPUT_DIR: outDir }, stdio: 'inherit',
   });
   if (build.error) throw build.error;
